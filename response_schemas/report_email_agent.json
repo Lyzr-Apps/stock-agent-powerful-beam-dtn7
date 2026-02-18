@@ -1,0 +1,25 @@
+{
+  "agent_name": "Report & Email Agent",
+  "agent_id": "6995bbbfd207934008243f20",
+  "description": "Formats aggregated research into a structured, comprehensive email report with clear sections per stock, then sends the report to the user's configured Gmail address",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_schema": {
+    "report_status": "string",
+    "email_sent": "boolean",
+    "recipient_email": "string",
+    "subject_line": "string",
+    "stocks_covered": ["string"],
+    "delivery_timestamp": "string",
+    "report_summary": "string"
+  },
+  "example_response": {
+    "report_status": "success",
+    "email_sent": true,
+    "recipient_email": "user@example.com",
+    "subject_line": "StockPulse Daily Analysis — Feb 18, 2026 — 5 Stocks Reviewed",
+    "stocks_covered": ["AAPL", "GOOGL", "MSFT", "AMZN", "NVDA"],
+    "delivery_timestamp": "2026-02-18T07:15:32Z",
+    "report_summary": "Comprehensive daily analysis covering 5 portfolio stocks. Key highlights: NVDA up 3.2% on AI chip demand, AAPL approaching $200 resistance, MSFT steady ahead of earnings. Overall market sentiment bullish with tech leading."
+  }
+}

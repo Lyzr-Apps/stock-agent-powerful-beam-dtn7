@@ -1,0 +1,67 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Scheduled Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Stock Analysis Orchestrator",
+      "nodeCategory": "agent",
+      "agent_id": "6995bbd330dee8e278c88e5e",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "Market Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6995bbaadea56c5fb91a34c0",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "id": "email_agent",
+      "type": "Agent",
+      "label": "Report & Email Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6995bbbfd207934008243f20",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Email Delivered",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "research_agent" },
+    { "source": "manager_agent", "target": "email_agent" },
+    { "source": "research_agent", "target": "output_node" },
+    { "source": "email_agent", "target": "output_node" }
+  ],
+  "metadata": {
+    "app_name": "StockPulse",
+    "pattern": "manager-subagent",
+    "scheduler": {
+      "enabled": true,
+      "schedule_id": "6995bbd8399dfadeac37a03b",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "next_run": "2026-02-19T07:00:00-05:00"
+    }
+  }
+}

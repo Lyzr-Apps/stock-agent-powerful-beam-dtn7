@@ -1,0 +1,41 @@
+{
+  "agent_name": "Market Research Agent",
+  "agent_id": "6995bbaadea56c5fb91a34c0",
+  "description": "Performs deep-dive research on each portfolio stock — gathers price changes, trends, technical indicators, news & events, analyst ratings, earnings & financials, market sentiment, and competitive landscape using real-time web data",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_schema": {
+    "stocks": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "price_and_trends": "string",
+        "technical_indicators": "string",
+        "news_and_events": "string",
+        "analyst_ratings": "string",
+        "earnings_and_financials": "string",
+        "market_sentiment": "string",
+        "competitive_landscape": "string"
+      }
+    ],
+    "analysis_date": "string",
+    "market_overview": "string"
+  },
+  "example_response": {
+    "stocks": [
+      {
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "price_and_trends": "Current price $198.50, +1.2% daily, +5.8% monthly. 52-week high $199.62, low $164.08. Volume 58M vs avg 62M.",
+        "technical_indicators": "50-day MA $189.20 (above), 200-day MA $182.45 (above). RSI 62.3 (neutral-bullish). MACD bullish crossover. Support at $192, resistance at $200.",
+        "news_and_events": "Apple Vision Pro sales expanding to new markets. Services revenue hit record. Upcoming WWDC in June with AI announcements expected.",
+        "analyst_ratings": "Consensus: Buy. Average PT $215. 28 Buy, 8 Hold, 2 Sell. Recent upgrade from Morgan Stanley to Overweight.",
+        "earnings_and_financials": "Q1 FY25: Revenue $119.6B (+2% YoY) vs est $117.9B. EPS $2.18 vs est $2.10. Services revenue $23.1B record. Next earnings: April 30.",
+        "market_sentiment": "Bullish options flow. Institutional buying increased 3.2%. Short interest 0.7%. Positive social sentiment around AI strategy.",
+        "competitive_landscape": "Samsung Galaxy S25 launch. Google Pixel gaining share. Microsoft AI integration in devices. Apple maintains premium segment dominance."
+      }
+    ],
+    "analysis_date": "2026-02-18",
+    "market_overview": "Markets trading mixed with S&P 500 near all-time highs. Fed minutes suggest rate cuts on hold. Tech sector leading gains."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "agent_name": "Stock Analysis Orchestrator",
+  "agent_id": "6995bbd330dee8e278c88e5e",
+  "description": "Coordinates daily stock analysis workflow \u2014 routes portfolio list to research agent, collects findings, passes to email agent, and ensures complete report delivery",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "workflow_status": "string",
+    "stocks_analyzed": [
+      "string"
+    ],
+    "research_complete": "boolean",
+    "report_sent": "boolean",
+    "recipient_email": "string",
+    "delivery_timestamp": "string",
+    "summary": "string",
+    "errors": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "workflow_status": "sample string",
+    "stocks_analyzed": [
+      "sample string"
+    ],
+    "research_complete": false,
+    "report_sent": false,
+    "recipient_email": "sample string",
+    "delivery_timestamp": "sample string",
+    "summary": "sample string",
+    "errors": [
+      "sample string"
+    ]
+  }
+}
